@@ -1,15 +1,22 @@
 print("Number Guessing Game!")
+secret = 27
+attempts = 5
 
-number = (int(input("Enter Your Number: ")))
+print("Guess a nmber between 1 and 50")
 
-secret = 30
+while attempts > 0:
+    guess = int(input("Pick a number: "))
+    if guess == secret:
+        print("You win!")
+        break
 
-if number == secret:
-    print("You Win")
-elif number <= 5 or number >=55:
-    print("Very Cold")
-elif number <= 20 or number >= 40:
-    print("Cold")
-elif number <= 29 or number >=39:
-    print("Warm")
+    diff = (secret - guess)
 
+    if diff >= 20:
+        print("Ice cold🧊")
+    elif diff >= 10:
+        print("Cold")
+    elif diff >= 5:
+        print("Warm")
+    else:
+        print("Hot🔥")
